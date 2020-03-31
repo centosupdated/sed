@@ -6,13 +6,14 @@
 Summary: A GNU stream text editor
 Name: sed
 Version: 4.2.2
-Release: 5%{?dist}
+Release: 6%{?dist}
 License: GPLv3+
 Group: Applications/Text
 URL: http://sed.sourceforge.net/
 Source0: ftp://ftp.gnu.org/pub/gnu/sed/sed-%{version}.tar.bz2
 Source1: http://sed.sourceforge.net/sedfaq.txt
 Patch0: sed-4.2.2-binary_copy_args.patch
+Patch1: mbsubstitution.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: glibc-devel, libselinux-devel
 Requires(post): /sbin/install-info
@@ -31,6 +32,7 @@ specified in a script file or from the command line.
 %prep
 %setup -q
 %patch0 -p1 -b .copy
+%patch1 -p1 -R -b .copy
 
 %build
 %configure --without-included-regex
@@ -71,6 +73,10 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_mandir}/man*/*
 
 %changelog
+* Tue Jul 30 2019 Jakub Martisko <jamartis@redhat.com> - 4.2.2-6
+- Fix an issue, where some multibyte sequence substitutions were not applied 
+  Resolves: #1733877
+
 * Mon Feb 10 2014 Jan Pacner <jpacner@redhat.com> - 4.2.2-5
 - Related: #948598 (Man page scan results for sed; introduce -c argument, add
   help for -b --binary arguments, cleanup arguments & help)
