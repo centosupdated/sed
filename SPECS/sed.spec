@@ -6,7 +6,7 @@
 Summary: A GNU stream text editor
 Name: sed
 Version: 4.2.2
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: GPLv3+
 Group: Applications/Text
 URL: http://sed.sourceforge.net/
@@ -14,6 +14,7 @@ Source0: ftp://ftp.gnu.org/pub/gnu/sed/sed-%{version}.tar.bz2
 Source1: http://sed.sourceforge.net/sedfaq.txt
 Patch0: sed-4.2.2-binary_copy_args.patch
 Patch1: mbsubstitution.patch
+Patch2: sed-fuse.patch
 BuildRoot: %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
 BuildRequires: glibc-devel, libselinux-devel
 Requires(post): /sbin/install-info
@@ -33,6 +34,7 @@ specified in a script file or from the command line.
 %setup -q
 %patch0 -p1 -b .copy
 %patch1 -p1 -R -b .copy
+%patch2 -p1
 
 %build
 %configure --without-included-regex
@@ -73,6 +75,10 @@ rm -rf ${RPM_BUILD_ROOT}
 %{_mandir}/man*/*
 
 %changelog
+* Mon May 18 2020 Jakub Martisko <jamartis@redhat.com> - 4.2.2-7
+- Fix: "in-place edits on FUSE filesystems create files with all-zero mode bits"
+  Resolves: #1836317
+
 * Tue Jul 30 2019 Jakub Martisko <jamartis@redhat.com> - 4.2.2-6
 - Fix an issue, where some multibyte sequence substitutions were not applied 
   Resolves: #1733877
