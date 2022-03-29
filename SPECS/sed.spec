@@ -3,15 +3,15 @@
 Summary: A GNU stream text editor
 Name: sed
 Version: 4.5
-Release: 2%{?dist}
+Release: 5%{?dist}
 License: GPLv3+
 Group: Applications/Text
 URL: http://sed.sourceforge.net/
 Source0: ftp://ftp.gnu.org/pub/gnu/sed/sed-%{version}.tar.xz
 Source1: http://sed.sourceforge.net/sedfaq.txt
 Patch0: sed-4.2.2-binary_copy_args.patch
-Patch1: sed-selinux.patch
 Patch2: sed-fuse.patch
+Patch3: sed-selinux-testsuite.patch
 BuildRequires: glibc-devel, libselinux-devel, libacl-devel, automake, autoconf
 BuildRequires: perl-Getopt-Long
 Requires(post): /sbin/install-info
@@ -32,8 +32,8 @@ specified in a script file or from the command line.
 %prep
 %setup -q
 %patch0 -p1 -b .copy
-#%patch1 -p1 -b .selinux
 %patch2 -p1
+%patch3 -p2
 
 %build
 %configure --without-included-regex
@@ -73,6 +73,18 @@ fi
 %{_mandir}/man*/*
 
 %changelog
+* Tue Oct 05 2021  Jakub Martisko <jamartis@redhat.com> - 4.5-5
+- Minor cleanup - remove unused patch from the spec file too (related to 4.5-3)
+- Resolves: rhbz#1869253
+
+* Tue Oct 05 2021  Jakub Martisko <jamartis@redhat.com> - 4.5-4
+- Skip selinux test when selinux is not working
+- Resolves: rhbz#1905777
+
+* Tue Oct 05 2021  Jakub Martisko <jamartis@redhat.com> - 4.5-3
+- Minor cleanup - remove unused patch from the git
+- Resolves: rhbz#1869253
+
 * Mon May 18 2020  Jakub Martisko <jamartis@redhat.com> - 4.5-2
 - fix "in-place edits on FUSE filesystems create files with all-zero mode bits"
 - Resolves: #1835761
